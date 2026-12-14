@@ -3,11 +3,18 @@ package main
 import (
 	"net/http"
 
+	"github.com/DiilaNa/CMS-Backend-Go/config"
+	"github.com/DiilaNa/CMS-Backend-Go/internal/database"
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
 )
 
 func main(){
+
+	cfg := config.LoadConfig()
+
+	db := database.ConnectMySQL(cfg)
+	_= db
 	e := echo.New()
 
 	e.Use(middleware.Recover())
@@ -20,5 +27,5 @@ func main(){
 		})
 	})
 
-	e.Logger.Fatal(e.Start(":8000"))
+	e.Logger.Fatal(e.Start(":" + cfg.Port))
 }
